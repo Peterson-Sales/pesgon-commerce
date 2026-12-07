@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PESGON — Comércio e lifestyle. Descubra uma nova experiência de compras.">
+  <title>PESGON | Commerce & Lifestyle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #10100f;
+      --dark: #171715;
+      --gold: #c9a96e;
+      --light-gold: #e5cf9f;
+      --white: #f8f7f3;
+      --muted: #aaa69d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      height: 86px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff15;
+      background: #10100f;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      letter-spacing: 5px;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      color: #d3d0c9;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .contact {
+      border: 1px solid var(--gold);
+      padding: 12px 19px;
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 660px;
+      display: flex;
+      align-items: center;
+      padding: 80px 10%;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, #10100f 8%, #10100fdf 48%, #10100f45 100%),
+        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=85')
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 620px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 27px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(48px, 7vw, 88px);
+      font-weight: 500;
+      line-height: 1.08;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      color: #c2beb5;
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 450px;
+      margin-bottom: 38px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 16px 29px;
+      background: var(--gold);
+      color: #17130c;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: var(--light-gold);
+      transform: translateY(-3px);
+    }
+
+    .categories {
+      padding: 95px 8%;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 48px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      text-align: left;
+    }
+
+    .category {
+      min-height: 250px;
+      display: flex;
+      align-items: end;
+      padding: 25px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      transition: .4s;
+    }
+
+    .category::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, #000000d9);
+    }
+
+    .category:hover {
+      transform: translateY(-6px);
+    }
+
+    .category h3 {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .cat1 {
+      background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80');
+    }
+
+    .cat2 {
+      background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80');
+    }
+
+    .cat3 {
+      background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80');
+    }
+
+    .cat4 {
+      background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80');
+    }
+
+    .manifesto {
+      background: var(--dark);
+      padding: 90px 10%;
+      text-align: center;
+    }
+
+    .manifesto h2 {
+      max-width: 700px;
+      margin: 0 auto 20px;
+    }
+
+    .manifesto p {
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 600px;
+      margin: auto;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ffffff15;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer .logo {
+      font-size: 23px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        gap: 13px;
+        font-size: 10px;
+      }
+
+      nav .optional {
+        display: none;
+      }
+
+      .hero {
+        min-height: 580px;
+        padding: 70px 7%;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        height: 75px;
+      }
+
+      .logo {
+        font-size: 24px;
+        letter-spacing: 3px;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      .contact {
+        padding: 9px;
+      }
+
+      .category-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .category {
+        min-height: 180px;
+        padding: 15px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">PESGON</a>
+
+    <nav>
+      <a href="#">Início</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#sobre" class="optional">Sobre</a>
+      <a href="#contato" class="contact">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Commerce & Lifestyle</div>
+
+        <h1>
+          Descubra o extraordinário<span>.</span>
+        </h1>
+
+        <p>
+          Uma nova experiência de compras.
+          Seleção de produtos, estilo e qualidade
+          em um só lugar. Bem-vindo ao universo PESGON.
+        </p>
+
+        <a href="#categorias" class="button">
+          Explorar coleção
+        </a>
+      </div>
+    </section>
+
+    <section class="categories" id="categorias">
+      <div class="section-label">Explore PESGON</div>
+
+      <h2>Um universo de possibilidades</h2>
+
+      <p class="section-description">
+        Encontre produtos que combinam com seu estilo.
+      </p>
+
+      <div class="category-grid">
+        <a href="#" class="category cat1">
+          <h3>Perfumaria</h3>
+        </a>
+
+        <a href="#" class="category cat2">
+          <h3>Tecnologia</h3>
+        </a>
+
+        <a href="#" class="category cat3">
+          <h3>Acessórios</h3>
+        </a>
+
+        <a href="#" class="category cat4">
+          <h3>Moda & Estilo</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="manifesto" id="sobre">
+      <div class="section-label">Nossa essência</div>
+
+      <h2>Mais que produtos. Uma experiência.</h2>
+
+      <p>
+        A PESGON nasce com uma proposta de unir
+        sofisticação, diversidade e uma experiência
+        de compra diferenciada. Nosso compromisso
+        é valorizar cada detalhe.
+      </p>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <a href="#" class="logo">PESGON</a>
+    <span>ELEVATE YOUR EXPERIENCE</span>
+    <span>© 2026 PESGON. Todos os direitos reservados.</span>
+  </footer>
+
+</body>
+</html>
